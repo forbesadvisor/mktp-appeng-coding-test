@@ -108,7 +108,7 @@ export class Game {
     if (TMP == "📄" || TMP == "✋" || TMP == "📃") {
       return "paper";
     }
-    if (TMP.includes("✂") || TMP.includes("✌") || TMP == "✂️" || TMP == "✌️") {
+    if (TMP == "✂️" || TMP == "✌️") {
       return "scissors";
     }
 
@@ -146,14 +146,10 @@ export class Game {
       case "📃":
         return "paper";
       case "scissors":
+      case "✂️":
+      case "✌️":
         return "scissors";
       default:
-        if (the_value.indexOf("✂") >= 0) {
-          return "scissors";
-        }
-        if (the_value.indexOf("✌") >= 0) {
-          return "scissors";
-        }
         return "INVALID";
     }
   }
