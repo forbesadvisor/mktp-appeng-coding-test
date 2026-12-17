@@ -31,13 +31,14 @@ describe("GameTests", () => {
     test.each([
       ["🪨", "✂️"],
       ["✊", "✌️"],
-      ["👊", "✂"],
+      ["👊", "✂️"],
       ["📄", "🪨"],
       ["✋", "✊"],
       ["📃", "👊"],
       ["✂️", "📄"],
       ["✌️", "✋"],
-      ["✂", "📃"],
+      ["✂️", "📃"],
+      ["✌️", "📃"],
     ])("EmojiMoves_PlayerOneWins", (player1Move, player2Move) => {
       game.Play(player1Move, player2Move);
       expect(game.Result()).toBe("Player 1 wins");
@@ -114,7 +115,7 @@ describe("GameTests", () => {
       ["✂️", "✂️"],
       ["✊", "👊"],
       ["✋", "📃"],
-      ["✌️", "✂"],
+      ["✌️", "✂️"],
     ])("SameEmojiMove_IsDraw", (player1Move, player2Move) => {
       game.Play(player1Move, player2Move);
       expect(game.Result()).toBe("Draw");
@@ -156,6 +157,8 @@ describe("GameTests", () => {
       ["fire", "water"],
       ["🪨🪨", "rock"],
       ["r", "paper"],
+      ["✂", "rock"],
+      ["rock", "✌"],
     ])("UnknownMove_ThrowsArgumentException", (player1Move, player2Move) => {
       expect(() => game.Play(player1Move, player2Move)).toThrow(ArgumentException);
     });

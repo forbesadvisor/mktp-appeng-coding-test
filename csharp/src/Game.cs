@@ -136,7 +136,7 @@ public class Game
         {
             return "paper";
         }
-        if (TMP.Contains("✂") || TMP.Contains("✌") || TMP == "✂️" || TMP == "✌️")
+        if (TMP == "✂️" || TMP == "✌️")
         {
             return "scissors";
         }
@@ -183,16 +183,10 @@ public class Game
             case "📃":
                 return "paper";
             case "scissors":
+            case "✂️":
+            case "✌️":
                 return "scissors";
             default:
-                if (the_value.IndexOf("✂") >= 0)
-                {
-                    return "scissors";
-                }
-                if (the_value.IndexOf("✌") >= 0)
-                {
-                    return "scissors";
-                }
                 return "INVALID";
         }
     }

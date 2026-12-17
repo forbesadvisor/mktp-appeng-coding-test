@@ -32,13 +32,14 @@ public class GameTests
         [Theory]
         [InlineData("🪨", "✂️")]
         [InlineData("✊", "✌️")]
-        [InlineData("👊", "✂")]
+        [InlineData("👊", "✂️")]
         [InlineData("📄", "🪨")]
         [InlineData("✋", "✊")]
         [InlineData("📃", "👊")]
         [InlineData("✂️", "📄")]
         [InlineData("✌️", "✋")]
-        [InlineData("✂", "📃")]
+        [InlineData("✂️", "📃")]
+        [InlineData("✌️", "📃")]
         public void EmojiMoves_PlayerOneWins(string player1Move, string player2Move)
         {
             _game.Play(player1Move, player2Move);
@@ -124,7 +125,7 @@ public class GameTests
         [InlineData("✂️", "✂️")]
         [InlineData("✊", "👊")]
         [InlineData("✋", "📃")]
-        [InlineData("✌️", "✂")]
+        [InlineData("✌️", "✂️")]
         public void SameEmojiMove_IsDraw(string player1Move, string player2Move)
         {
             _game.Play(player1Move, player2Move);
@@ -171,6 +172,9 @@ public class GameTests
         [InlineData("fire", "water")]
         [InlineData("🪨🪨", "rock")]
         [InlineData("r", "paper")]
+        // Bare U+2702 and U+270C (without U+FE0F) render as small monochrome text, so they are rejected
+        [InlineData("✂", "rock")]
+        [InlineData("rock", "✌")]
         public void UnknownMove_ThrowsArgumentException(string player1Move, string player2Move)
         {
             Assert.Throws<ArgumentException>(() => _game.Play(player1Move, player2Move));
